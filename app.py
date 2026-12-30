@@ -206,6 +206,7 @@ if predict:
 
     chart_data = pd.DataFrame({
         "Price Type": ["Predicted Price", "Dataset Average"],
+        
         "House Price": [prediction, average_price]
     })
 
