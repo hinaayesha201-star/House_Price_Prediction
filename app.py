@@ -241,7 +241,29 @@ with col1:
 
 with col2:
     st.metric("R² Score", "0.8946 (89.46%)")
+st.subheader("📈 Model Evaluation Metrics")
 
+results_df = pd.DataFrame({
+    "Algorithm": ["Linear Regression", "KNN Regressor", "Decision Tree Regressor", "Random Forest Regressor"],
+    "MAE": [18287.698623, 22604.310959, 26476.688356, 17408.137192],
+    "MSE": [8.687092e+08, 1.499188e+09, 1.697039e+09, 8.083850e+08],
+    "RMSE": [29473.873055, 38719.352954, 41195.137254, 28432.111903],
+    "R² Score": [0.886744, 0.804547, 0.778753, 0.894609]
+})
+
+st.dataframe(
+    results_df.style.format({
+        "MAE": "{:,.2f}",
+        "MSE": "{:,.2f}",
+        "RMSE": "{:,.2f}",
+        "R² Score": "{:.4f}"
+    }),
+    use_container_width=True,
+    hide_index=True
+)
+
+st.subheader("📊 Model Comparison")
+st.bar_chart(results_df.set_index("Algorithm")[["R² Score"]])
 st.subheader("✨ Project Features")
 
 st.markdown("""
@@ -257,3 +279,4 @@ st.write("Python | Pandas | NumPy | Scikit-learn | Streamlit")
 
 st.divider()
 st.caption("Developed as an AI & Data Science Machine Learning Project")
+
